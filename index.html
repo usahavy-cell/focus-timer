@@ -1,54 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Focus Timer</title>
-        <!-- 1. Bootstrapを先に読み込む -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-        <!-- 2. 自作CSSはあとに書く（上書きできるようにするため） -->
-        <link rel="stylesheet" href="/libs/css/style.css">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <!--#include virtual="/libs/include/header.html" -->
-        <div class="d-flex justify-content-center align-items-center">
-            <div class="container text-center" style="max-width: 360px;">
-                
-                <!-- 時間設定：align-items-center で h/m/s を上下中央に揃え、gap-2 で程よい隙間を空ける -->
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <span>Time:</span>
-                    <select id="hours" class="form-select"></select>
-                    <span>h</span>
-                    <select id="minutes" class="form-select"></select>
-                    <span>m</span>
-                    <select id="seconds" class="form-select"></select>
-                    <span>s</span>
-                </div>
-
-                <!-- 音楽選択：mb-4 でボタンとの間にしっかり余白を空ける -->
-                <div class="d-flex align-items-center mb-4 gap-2">
-                    <span>Music:</span>
-                    <select id="music" class="form-select">
-                        <option value="mountain">Mountain</option>
-                        <option value="fire">Fire</option>
-                        <option value="sea">Sea</option>
-                        <option value="none">None</option>
-                    </select>
-                </div>
-
-                <!-- タイマー開始ボタン：w-100 で上のプルダウンと横幅をピシッと揃える -->
-                <button id="start-btn" class="btn btn-primary w-100 py-2">START TIMER</button>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Timer</title>
+    <!-- 1. Bootstrapを先に読み込む -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- 2. 自作CSSはあとに書く（上書きできるようにするため） -->
+    <link rel="stylesheet" href="/libs/css/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--#include virtual="/libs/include/header.html" -->
+    <div class="d-flex align-items-center">
+        <div class="container text-center" style="max-width: 400px;">
+            <!-- 時間設定：align-items-center で h/m/s を上下中央に揃え、gap-2 で程よい隙間を空ける -->
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span>時間:</span>
+                <select id="hours" class="form-select w-auto"></select>
+                <span>時</span>
+                <select id="minutes" class="form-select w-auto"></select>
+                <span>分</span>
+                <select id="seconds" class="form-select w-auto"></select>
+                <span>秒</span>
             </div>
 
-            <!-- 暗転用オーバーレイ -->
-            <div id="overlay" class="hidden">
-                <p id="focus-text">STAY FOCUSED</p>
+            <!-- 音楽選択：mb-4 でボタンとの間にしっかり余白を空ける -->
+            <div class="d-flex align-items-center mb-4 gap-2">
+                <span>音楽:</span>
+                <select id="music" class="form-select w-auto">
+                    <option value="mountain">山</option>
+                    <option value="fire">焚火</option>
+                    <option value="sea">海</option>
+                    <option value="none">なし</option>
+                </select>
             </div>
 
-            <script src="script.js"></script>
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+            <!-- タイマー開始ボタン：w-100 で上のプルダウンと横幅をピシッと揃える -->
+            <button id="start-btn" class="btn btn-primary w-100 py-2">タイマースタート</button>
         </div>
-        <!--#include virtual="/libs/include/footer.html" -->
-    </body>
+
+        <!-- 暗転用オーバーレイ -->
+        <div id="overlay" class="hidden">
+            <p id="focus-text">集中しましょう</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!--#include virtual="/libs/include/footer.html" -->
+</body>
 </html>
