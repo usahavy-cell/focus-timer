@@ -102,7 +102,7 @@ startBtn.addEventListener('click', async () => {
             
             // 約2秒待ってからアラートを出す
             setTimeout(() => {
-                alert("Great job! You stayed focused the entire time.");
+                alert("上手に集中できました！");
                 isAppLocked = false; // ★アラートの「OK」を押して、初めてロック解除
                 updateStartButton();
             }, 2000); // ※success.mp3の長さに合わせて数字を微調整してください
